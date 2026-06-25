@@ -1,0 +1,7 @@
+flask-blog/
+__pycache__/
+/instance 
+resetadminpass.txt
+blog.db
+*.pyc 
+*.db 
