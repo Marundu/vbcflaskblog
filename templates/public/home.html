@@ -1,0 +1,13 @@
+{% extends "modern-romance-inspired.html" %}
+{% block title %}Home · Marundu{% endblock %}
+{% block content %}
+  {% for p in posts %}
+    <article>
+      <h2><a href="{{ url_for('public.post_detail', slug=p.slug) }}">{{ p.title or '(Untitled)' }}</a></h2>
+      <small>{{ p.fmt_date(p.published_at) }}</small>
+      <p>{{ (p.body_md[:200] ~ '…') if p.body_md|length > 200 else p.body_md }}</p>
+    </article>
+  {% else %}
+    <p>No posts yet.</p>
+  {% endfor %}
+{% endblock %}

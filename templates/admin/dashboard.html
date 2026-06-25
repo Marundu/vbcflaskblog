@@ -1,0 +1,67 @@
+{% extends "adultswim404.html" %}
+{% block title %}Admin · Dashboard{% endblock %}
+{% block content %}
+  <h2>Dashboard</h2>
+
+  <!-- Buttons now sit in a responsive row that wraps on narrow screens -->
+  <div class="actions-row">
+    <a class="button" href="{{ url_for('admin.post_new') }}">+ New Post</a>
+    <a class="button button-outline" href="{{ url_for('admin.edit_about') }}">Edit About</a>
+    <a class="button button-outline" href="{{ url_for('admin.trash') }}">Trash</a>
+  </div>
+
+  {% if posts %}
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Updated</th>
+          <th>Published</th>
+          <th>Slug</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for p in posts %}
+        <tr class="post-row">
+          <td><a href="{{ url_for('admin.post_edit', pid=p.id) }}">{{ p.title or '(Untitled)' }}</a></td>
+          <td>
+            <span class="badge {{ p.status.value }}">{{ p.status.value }}</span>
+            {% if p.disable_quirks %}<small class="badge">quirks off</small>{% endif %}
+          </td>
+          <td><small>{{ p.fmt_date(p.updated_at) }}</small></td>
+          <td><small>{{ p.fmt_date(p.published_at) }}</small></td>
+          <td><code>{{ p.slug }}</code></td>
+          <td class="table-actions">
+            <a class="button button-outline" href="{{ url_for('admin.post_edit', pid=p.id) }}">Edit</a>
+
+            {% if p.status.value != 'published' %}
+            <form method="post" action="{{ url_for('admin.post_publish', pid=p.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit">Publish</button>
+            </form>
+            {% endif %}
+
+            {% if p.status.value != 'hidden' %}
+            <form method="post" action="{{ url_for('admin.post_hide', pid=p.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="button-outline">Hide</button>
+            </form>
+            {% endif %}
+
+            {% if p.status.value != 'trashed' %}
+            <form method="post" action="{{ url_for('admin.post_trash', pid=p.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="button-outline">Trash</button>
+            </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No posts yet. <a href="{{ url_for('admin.post_new') }}">Create one</a>.</p>
+  {% endif %}
+{% endblock %}

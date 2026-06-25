@@ -1,0 +1,18 @@
+{% extends "modern-romance-inspired.html" %}
+{% block title %}Edit About · Admin{% endblock %}
+{% block content %}
+  <div class="editor-container">
+    <h2>Edit About</h2>
+    <form method="post" class="editor-form">
+      {{ form.hidden_tag() }}
+      <div class="editor-field">
+        <label for="body_md" class="editor-label">Content (Markdown)</label>
+        {{ form.body_md(id="body_md", class="editor-textarea", placeholder="Write your About page in Markdown…") }}
+      </div>
+      <div class="editor-actions">
+        <a class="button button-outline" href="{{ url_for('admin.dashboard') }}" style="min-width: 140px; text-align: center; display: inline-block; box-sizing: border-box;">Cancel</a>
+        <button type="submit" class="button" style="min-width: 140px;">Save</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}

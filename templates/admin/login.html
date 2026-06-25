@@ -1,0 +1,15 @@
+{% extends "modern-romance-inspired.html" %}
+{% block title %}Admin Login · Marundu{% endblock %}
+{% block content %}
+  <h2>Admin Login</h2>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <fieldset>
+      <label for="username">Username</label>
+      {{ form.username(id="username", placeholder="Username") }}
+      <label for="password">Password</label>
+      {{ form.password(id="password", placeholder="Password") }}
+    </fieldset>
+    <button type="submit">Sign in</button>
+  </form>
+{% endblock %}

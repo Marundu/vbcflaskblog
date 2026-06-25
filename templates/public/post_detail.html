@@ -1,0 +1,14 @@
+{% extends "modern-romance-inspired.html" %}
+{% if post %}{% block title %}{{ post.title or '(Untitled)' }} · Marundu{% endblock %}{% endif %}
+{% block content %}
+  {% if not post %}<p>Not found.</p>{% else %}
+  <article>
+    <h1>{{ post.title or '(Untitled)' }}</h1>
+    {% if post.published_at %}<small>{{ post.fmt_date(post.published_at) }}</small>{% endif %}
+    <div class="post-body drop-cap">{{ post.body_html|safe }}</div>
+    {% if post.updated_at and post.published_at and post.updated_at > post.updated_at %}
+      <small>Updated on {{ post.fmt_date(post.updated_at) }}</small>
+    {% endif %}
+  </article>
+  {% endif %}
+{% endblock %}

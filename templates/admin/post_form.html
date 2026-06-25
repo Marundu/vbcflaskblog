@@ -1,0 +1,54 @@
+{% extends "adultswim404.html" %}
+{% block title %}{{ 'Edit Post' if mode == 'edit' else 'New Post' }} · Admin{% endblock %}
+{% block content %}
+  <div class="editor-container">
+    <h2>{{ 'Edit Post' if mode == 'edit' else 'New Post' }}</h2>
+    
+    <form method="post" class="editor-form">
+      {{ form.hidden_tag() }}
+      
+      <!-- Title Field - Full width at top -->
+      <div class="editor-field">
+        <label for="title" class="editor-label">Title (optional)</label>
+        {{ form.title(id="title", class="editor-textarea", style="min-height: 60px; max-height: 60px; resize: none;", placeholder="A Post About Something") }}
+      </div>
+
+      <!-- Body Field - Main editing area -->
+      <div class="editor-field">
+        <label for="body_md" class="editor-label">Body (Markdown)</label>
+        {{ form.body_md(id="body_md", class="editor-textarea", placeholder="# Your post\n\nWrite in Markdown…") }}
+      </div>
+
+      <!-- Live Preview -->
+      <div class="editor-field">
+        <label class="editor-label">Live Preview</label>
+        <div id="preview" class="preview-pane editor-textarea" style="background-color: #fff; border-color: #bbb; min-height: 300px; overflow-y: auto;">(Start typing to preview)</div>
+      </div>
+
+      <!-- Status Field -->
+      <div class="editor-field">
+        <label for="status" class="editor-label">Status</label>
+        {{ form.status(id="status", style="width: 200px; padding: 10px; font-size: 14px;") }}
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="editor-actions">
+        <!-- Added consistent button styling to match About form -->
+        <a class="button button-outline" href="{{ url_for('admin.dashboard') }}" style="min-width: 140px; text-align: center; display: inline-block; box-sizing: border-box;">Cancel</a>
+        <button type="submit" class="button" style="min-width: 140px;">{{ 'Save changes' if mode == 'edit' else 'Create post' }}</button>
+      </div>
+    </form>
+
+    <!-- Client-side Markdown preview -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+      const textarea = document.getElementById('body_md');
+      const preview = document.getElementById('preview');
+      function render() { 
+        preview.innerHTML = marked.parse(textarea.value || ''); 
+      }
+      textarea.addEventListener('input', render);
+      render(); // initial
+    </script>
+  </div>
+{% endblock %}

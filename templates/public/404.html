@@ -1,0 +1,56 @@
+{% extends "adultswim404.html" %}
+
+{% block title %}404 - Lost in the Void{% endblock %}
+
+{% block content %}
+  <div class="error-404">
+    <h1 class="error-title">404</h1>
+
+    <div class="error-img-wrapper">
+      <img src="{{ url_for('static', filename='images/404_avo.png') }}" alt="Avocado astronaut floating in space">
+    </div>
+
+    <p class="error-text">
+      You’re lost. Or, maybe you're exactly where you need to be.<br>
+    </p>
+
+    <!-- Typing Terminal Effect -->
+    <div class="error-terminal">
+      <code id="terminal-text"></code>
+    </div>
+
+    <a href="{{ url_for('public.home') }}" class="error-btn">Return to Sanity</a>
+  </div>
+
+  <script>
+    // Typing effect for terminal output
+    const lines = [
+      '> curl marundu.blog{{ request.path }}',
+      '404: Resource not found',
+      '> sudo locate meaning',
+      'No pit found',
+      '> go_home()'
+    ];
+
+    const terminal = document.getElementById('terminal-text');
+    let lineIndex = 0;
+    let charIndex = 0;
+
+    function typeLine() {
+      if (lineIndex < lines.length) {
+        const line = lines[lineIndex];
+        if (charIndex < line.length) {
+          terminal.innerHTML += line[charIndex++];
+          setTimeout(typeLine, 40);
+        } else {
+          terminal.innerHTML += '<br>';
+          charIndex = 0;
+          lineIndex++;
+          setTimeout(typeLine, 600);
+        }
+      }
+    }
+
+    typeLine();
+  </script>
+{% endblock %}

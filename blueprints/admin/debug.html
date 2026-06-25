@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Debug · Marundu{% endblock %}
+{% block content %}
+  <h2>Debug Information</h2>
+  <p><strong>is_admin value:</strong> {{ is_admin }}</p>
+  <p><strong>is_admin type:</strong> {{ is_admin.__class__.__name__ }}</p>
+  <p><strong>current_user exists:</strong> {{ current_user is defined }}</p>
+  {% if current_user is defined %}
+    <p><strong>current_user.is_authenticated:</strong> {{ current_user.is_authenticated }}</p>
+    <p><strong>current_user.id:</strong> {{ current_user.id if current_user.is_authenticated else 'Not authenticated' }}</p>
+  {% endif %}
+{% endblock %}

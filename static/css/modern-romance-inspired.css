@@ -1,0 +1,341 @@
+/* ============================================================
+   1. IMPORTS & GLOBAL VARIABLES
+   Loads the three typefaces: Bebas Neue (display/headings),
+   Libre Baskerville (body), JetBrains Mono (textarea/code).
+   --chameleon-color drives the slow-drift colour animation
+   across titles, links, and the drop cap via JS.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --chameleon-color: #1a1a1a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ============================================================
+   2. BASE BODY & CONTAINER
+   Cream background, dark ink, Baskerville at 17px/1.8.
+   .container centres content at max 900px with generous
+   horizontal padding.
+   ============================================================ */
+body {
+  background-color: #fdfbf3;
+  color: #1a1a1a;
+  font-family: "Libre Baskerville", serif;
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 60px;
+}
+
+/* ============================================================
+   3. SITE HEADER & NAVIGATION
+   Full-width header with bottom rule. Brand and nav links
+   use Bebas Neue. Utility buttons (Dashboard, Logout) are
+   pushed right via margin-left: auto, styled with an
+   L-bracket border (bottom + right only) at fixed 42px
+   height. Hover lifts with a hard shadow offset.
+   ============================================================ */
+.site-header {
+  border-bottom: 2px solid #1a1a1a;
+  padding: 15px 40px;
+  background-color: #fdfbf3;
+  display: flex;
+  align-items: center;
+}
+
+.site-brand a {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 28px;
+  text-decoration: none;
+  color: #1a1a1a;
+  margin-right: 40px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.nav-link {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 18px;
+  text-decoration: none;
+  color: #1a1a1a;
+  margin-right: 25px;
+  text-transform: uppercase;
+}
+
+.nav-logout,
+.site-nav a[href*="dashboard"] {
+  margin-left: auto;
+}
+
+.nav-logout button,
+.site-nav a[href*="dashboard"] {
+  background-color: transparent;
+  border-top: none;
+  border-left: none;
+  border-bottom: 2px solid #1a1a1a;
+  border-right: 2px solid #1a1a1a;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 14px;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  color: #1a1a1a;
+  transition: all 0.1s ease;
+}
+
+.nav-logout button:hover,
+.site-nav a[href*="dashboard"]:hover {
+  background-color: #fff;
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0px #1a1a1a;
+}
+
+/* ============================================================
+   4. CHAMELEON PAGE TITLE (h1)
+   Large Bebas Neue headline driven by --chameleon-color.
+   Tight line-height for stacked display type; max-width
+   prevents overly long single-line titles.
+   ============================================================ */
+h1 {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 90px;
+  line-height: 0.85;
+  text-transform: uppercase;
+  margin: 0 0 40px 0;
+  max-width: 400px;
+  word-wrap: break-word;
+  color: var(--chameleon-color);
+  transition: color 8s linear;
+}
+
+/* ============================================================
+   5. POST LIST LINKS & DATE METADATA
+   Bebas Neue links at 32px with a chameleon underline.
+   Selectors are kept broad (h2 a, ul li a) to match the
+   posts.html structure where the list sits outside <article>.
+   Hover snaps to orange immediately (transition: none)
+   for sharp contrast against the slow colour drift.
+   ============================================================ */
+h2 a, h3 a,
+ul li a, ol li a {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 32px;
+  text-decoration: none;
+  display: inline-block;
+  line-height: 1.1;
+  padding-bottom: 2px;
+  border-bottom: 3px solid var(--chameleon-color);
+  color: var(--chameleon-color);
+  transition: color 8s linear, border-color 8s linear;
+}
+
+h2 a:hover, h3 a:hover,
+ul li a:hover, ol li a:hover {
+  color: #ff6b35;
+  border-bottom-color: #ff6b35;
+  transition: none;
+}
+
+article small,
+.post-date,
+li span {
+  font-family: "Libre Baskerville", serif;
+  font-size: 15px;
+  font-style: italic;
+  color: #666;
+}
+
+/* ============================================================
+   6. FORMS — INPUTS, TEXTAREA & ACTION BUTTONS
+   Text/password inputs: white with hard 4px shadow, full
+   width, Bebas Neue. Textarea: JetBrains Mono for markdown
+   editing. Submit and cancel buttons: fixed 48px height,
+   hard shadow, press-down hover. form label and fieldset
+   handle login page stacking.
+   NOTE: a[href*="admin"] is broad — remove if it catches
+   unintended links.
+   ============================================================ */
+input[type="text"],
+input[type="password"] {
+  background-color: #fff;
+  border: 2px solid #1a1a1a;
+  box-shadow: 4px 4px 0px #1a1a1a;
+  padding: 12px 20px;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 18px;
+  outline: none;
+  display: block;
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+textarea {
+  background-color: #fff;
+  border: 2px solid #1a1a1a;
+  box-shadow: 4px 4px 0px #1a1a1a;
+  padding: 20px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 16px;
+  text-transform: none;
+  line-height: 1.6;
+  width: 100%;
+  min-height: 400px;
+  margin-bottom: 25px;
+}
+
+form label {
+  display: block;
+  font-family: "Bebas Neue", sans-serif;
+  text-transform: uppercase;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+form fieldset {
+  border: none;
+  padding: 0;
+  display: block;
+}
+
+button[type="submit"],
+a[href*="cancel"],
+a[href*="admin"] {
+  min-width: 150px;
+  height: 48px;
+  background-color: #fff;
+  border: 2px solid #1a1a1a;
+  box-shadow: 4px 4px 0px #1a1a1a;
+  padding: 0 30px;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover,
+a[href*="cancel"]:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #1a1a1a;
+}
+
+/* ============================================================
+   7. SEARCH PAGE (UNIFIED HEIGHT)
+   Overrides fieldset to flex so the input and button stretch
+   to the same height. margin-bottom zeroed on children to
+   avoid double-spacing inside the flex row.
+   ============================================================ */
+main section fieldset,
+.container > form[action*="search"] fieldset {
+  display: flex;
+  gap: 15px;
+  align-items: stretch;
+}
+
+main section fieldset input[type="text"] {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+main section fieldset button {
+  height: auto;
+  margin-bottom: 0;
+}
+
+/* ============================================================
+   8. DROP CAP (ANCHORED CHAMELEON INITIAL)
+   Applied to .post-body.drop-cap wrapping post.body_html.
+   Uses initial-letter (Chrome/Safari) to span exactly 3
+   lines with perfect baseline alignment automatically.
+   The @supports fallback handles Firefox with a float-based
+   approach: font-size ~5.6em spans ~3 body lines at 17px/1.8;
+   line-height, margin-top, and margin-right manually anchor
+   it. Clearfix prevents float bleed into later paragraphs.
+   ============================================================ */
+
+/* Modern browsers: initial-letter handles sizing + alignment */
+@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+  .drop-cap p:first-of-type::first-letter {
+    font-family: "Bebas Neue", sans-serif;
+    -webkit-initial-letter: 3;
+    initial-letter: 3;
+    margin-right: 14px;
+    color: var(--chameleon-color);
+    transition: color 8s linear;
+  }
+}
+
+/* Fallback for Firefox and older browsers */
+@supports not ((initial-letter: 3) or (-webkit-initial-letter: 3)) {
+  .drop-cap p:first-of-type::first-letter {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 5.6em;
+    float: left;
+    line-height: 0.78;
+    margin-top: 0.06em;
+    margin-right: 14px;
+    padding-bottom: 4px;
+    color: var(--chameleon-color);
+    transition: color 8s linear;
+  }
+}
+
+.drop-cap::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* ============================================================
+   9. SITE FOOTER
+   Cream background matching body, top rule, centred flex
+   layout. Logo/SVG forced to black via brightness(0).
+   ============================================================ */
+.site-footer {
+  background-color: #fdfbf3;
+  border-top: 2px solid #1a1a1a;
+  margin-top: 80px;
+  padding: 60px 0;
+}
+
+.footer-content {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+
+.footer-logo img,
+.footer-logo svg {
+  width: 28px;
+  height: 28px;
+  filter: brightness(0);
+  opacity: 0.8;
+}

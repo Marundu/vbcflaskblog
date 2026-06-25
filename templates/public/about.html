@@ -1,0 +1,13 @@
+{% extends "modern-romance-inspired.html" %}
+{% block title %}About · Marundu{% endblock %}
+{% block content %}
+  <h2>About</h2>
+  {% if page %}
+    <div class="post-body">{{ page.body_html|safe }}</div>
+  {% else %}
+    <p> Hello. I write about product, technology, the realities of building useful things, and life. </p>
+    <p> This site is intentionally minimal, but with a little personality. </p>
+    <p> If you are reading this, the project is working. If you are smiling, the quirks are working. </p> 
+    <p> As an admin, go to <em>Admin → Edit About </em>.</p>
+  {% endif %}
+{% endblock %}

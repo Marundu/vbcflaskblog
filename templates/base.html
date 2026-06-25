@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Marundu Blog{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Milligram + a light custom layer -->
+  <link rel="stylesheet" href="https://unpkg.com/milligram@1.4.1/dist/milligram.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&family=Merriweather:wght@400;700&family=Crimson+Pro:wght@400;700&family=Literata:wght@400;700&family=Lora:wght@400;700&family=IBM+Plex+Serif:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+
+  <script>
+    // pass a flag to JS so it can disable effects per post if needed
+    window.__quirksDisabled = {{ (post.disable_quirks if post is defined and post else false)|tojson }};
+  </script>
+</head>
+<body class="font-rotate">
+    <header class="container site-header">
+        <div class="site-brand">
+          <a href="{{ url_for('public.home') }}">Marundu</a>
+        </div>
+      
+        <nav class="site-nav" aria-label="Primary">
+            <a class="nav-link" href="{{ url_for('public.posts') }}">Posts</a>
+            <a class="nav-link" href="{{ url_for('public.search') }}">Search</a>
+            <a class="nav-link" href="{{ url_for('public.about') }}">About</a>
+            {% if is_admin %}
+              <a class="nav-link" href="{{ url_for('admin.dashboard') }}">Admin Dashboard</a>
+              <form class="nav-logout" method="post" action="{{ url_for('admin.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="nav-link as-link" type="submit">Logout</button>
+              </form>
+            {% endif %}
+        </nav>
+    </header>
+      
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <button id="reader-toggle" aria-pressed="false" title="Toggle reading mode">Aa</button>
+
+    <!-- JS: font rotation + colour/ink cycle --> 
+    <script defer src="{{ url_for('static', filename='js/font-rotate.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/colour-cycle.js') }}"></script>
+
+</body>
+</html>

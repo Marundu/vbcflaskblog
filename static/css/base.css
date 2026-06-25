@@ -1,0 +1,227 @@
+/* ---------- Minimal custom layer over Milligram ---------- */
+
+/* Layout & typography */
+body { max-width: 760px; margin: 0 auto; }
+main.container { padding-bottom: 4rem; }
+.post-body p { line-height: 1.65; }
+
+/* ---------- Flash messages ---------- */
+.flash-message {
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  border-radius: 4px;
+  border-left: 4px solid;
+}
+
+.flash-success {
+  background-color: #d4edda;
+  border-color: #28a745;
+  color: #155724;
+}
+
+.flash-error {
+  background-color: #f8d7da;
+  border-color: #dc3545;
+  color: #721c24;
+}
+
+.flash-warning {
+  background-color: #fff3cd;
+  border-color: #ffc107;
+  color: #856404;
+}
+
+/* ---------- Responsive header & nav ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+.site-brand a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Primary nav: mobile-first (wraps), generous spacing for tap targets */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem; /* row gap, column gap */
+  align-items: center;
+}
+
+.site-nav .nav-link {
+  display: inline-block;
+  padding: 0.45rem 0.2rem; /* ~36-40px tap height with line height */
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+/* Make the logout form/button look like a nav link and wrap cleanly */
+.site-nav .nav-logout { 
+  display: inline; 
+  margin: 0; 
+}
+
+.site-nav .as-link {
+  background: none; 
+  border: 0; 
+  padding: 0.45rem 0.2rem;
+  line-height: 1.2; 
+  cursor: pointer; 
+  font: inherit; 
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Larger viewports: keep it in one row and tighten subtly */
+@media (min-width: 640px) {
+  .site-header { padding-top: 1.25rem; }
+  .site-nav { flex-wrap: nowrap; gap: 0 1.25rem; }
+  .site-nav .nav-link { padding: 0.35rem 0.2rem; }
+  .site-nav .as-link { padding: 0.35rem 0.2rem; }
+}
+
+/* ---------- Action rows (admin buttons wrap nicely on mobile) ---------- */
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+
+/* ---------- Reader toggle ---------- */
+#reader-toggle {
+  position: fixed; 
+  bottom: 1rem; 
+  right: 1rem;
+  border: 1px solid #ddd; 
+  border-radius: 6px; 
+  padding: .4rem .6rem;
+  background: #fff; 
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0,0,0,.05);
+  z-index: 1000;
+}
+
+#reader-toggle:hover {
+  background: #f8f8f8;
+}
+
+/* ---------- Colour cycling (driven by JS) ---------- */
+:root { 
+  --ink: #1B2A41; 
+  --transition: color 2s ease; 
+}
+
+body { 
+  color: var(--ink); 
+  transition: var(--transition); 
+}
+
+body.locked { 
+  transition: none; /* stop transitions when user locks reading mode */
+}
+
+/* ---------- Font rotation classes ---------- */
+.font-source-serif { font-family: "Source Serif 4", ui-serif, Georgia, serif; }
+.font-merriweather { font-family: "Merriweather", ui-serif, Georgia, serif; }
+.font-crimson { font-family: "Crimson Pro", ui-serif, Georgia, serif; }
+.font-literata { font-family: "Literata", ui-serif, Georgia, serif; }
+.font-lora { font-family: "Lora", ui-serif, Georgia, serif; }
+.font-ibmplex { font-family: "IBM Plex Serif", ui-serif, Georgia, serif; }
+
+/* ---------- Admin tables ---------- */
+.table-actions { 
+  display: flex; 
+  gap: .5rem; 
+  flex-wrap: wrap; 
+}
+
+.table-actions form { 
+  display: inline; 
+}
+
+.badge {
+  display: inline-block; 
+  padding: 0.1rem 0.4rem; 
+  border-radius: 4px;
+  font-size: .8rem; 
+  background: #efefef; 
+  color: #333;
+  margin: 0.1rem;
+}
+
+.badge.draft { background: #fff4cc; }
+.badge.published { background: #e6ffed; }
+.badge.hidden { background: #f0f6ff; }
+.badge.trashed { background: #ffe6e6; }
+
+/* ---------- Editor split ---------- */
+.editor-grid { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 1.25rem; 
+}
+
+@media (max-width: 800px) { 
+  .editor-grid { grid-template-columns: 1fr; }
+}
+
+.preview-pane {
+  border: 1px solid #eaeaea; 
+  border-radius: 6px; 
+  padding: 1rem;
+  background: #fff; 
+  max-height: 60vh; 
+  overflow: auto;
+}
+
+/* ---------- Nav link interactions (subtle, accessible) ---------- */
+
+/* Default looks clean; inherit colour from body */
+.site-nav .nav-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color .15s ease;
+}
+
+.site-nav .as-link {
+  transition: color .15s ease;
+}
+
+/* Keyboard focus: always visible, regardless of screen size */
+.site-nav .nav-link:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+.site-nav .as-link:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+/* Hover underline ONLY on larger screens with a mouse/trackpad */
+@media (hover: hover) and (pointer: fine) and (min-width: 640px) {
+  .site-nav .nav-link:hover {
+    color: rgba(0,0,0,.75); /* subtle darken on hover */
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1.5px;
+  }
+  
+  .site-nav .as-link:hover {
+    color: rgba(0,0,0,.75);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1.5px;
+  }
+}
